@@ -14,9 +14,9 @@
     "@azure/functions": "^4.0.0"
   },
   "devDependencies": {
-    "@types/node": "^20.x",
-    "typescript": "^5.0.0",
-    "rimraf": "^5.0.0"
+    "@types/node": "^20.19.41",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.0.0"
   },
   "main": "dist/src/{index.js,functions/*.js}"
 }
