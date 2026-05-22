@@ -9,10 +9,10 @@ Application serverless en TypeScript (Azure Functions v4) illustrant un pipeline
 ```
 Client HTTP
     │
-    │  POST /api/httpToQueue
+    │  POST /api/httpTrigger1
     ▼
 ┌─────────────────────┐
-│    httpToQueue       │  HTTP Trigger
+│    httpTrigger1       │  HTTP Trigger
 │  (Function 1)        │
 └─────────┬───────────┘
           │
@@ -42,11 +42,11 @@ Les deux fonctions sont **indépendantes** : elles ne s'appellent jamais directe
 
 ## Rôle de chaque fonction
 
-### `httpToQueue` — [`src/functions/httpToQueue.ts`](src/functions/httpToQueue.ts)
+### `httpTrigger1` — [`src/functions/httpTrigger1.ts`](src/functions/httpTrigger1.ts)
 
 | | |
 |---|---|
-| **Déclencheur** | HTTP POST `/api/httpToQueue` |
+| **Déclencheur** | HTTP POST `/api/httpTrigger1` |
 | **Entrée** | Corps de la requête (JSON ou texte brut) |
 | **Sortie** | Message publié dans la queue `messages` |
 | **Réponse HTTP** | `202 Accepted` + payload reçu |
@@ -111,7 +111,7 @@ Ce script compile le TypeScript (`tsc`) puis lance `func start`. Les fonctions d
 
 ```
 Functions:
-    httpToQueue:          [POST] http://localhost:7071/api/httpToQueue
+    httpTrigger1:          [POST] http://localhost:7071/api/httpTrigger1
     storageQueueTrigger1: queueTrigger
 ```
 
@@ -120,7 +120,7 @@ Functions:
 Envoyer une requête HTTP :
 
 ```bash
-curl -X POST http://localhost:7071/api/httpToQueue \
+curl -X POST http://localhost:7071/api/httpTrigger1 \
   -H "Content-Type: application/json" \
   -d '{"user": "Alice", "action": "signup", "email": "alice@example.com"}'
 ```
@@ -143,9 +143,9 @@ Réponse attendue (`202 Accepted`) :
 Dans le terminal de `func start`, l'enchaînement complet apparaît en ~2 secondes :
 
 ```
-Executing 'Functions.httpToQueue'
+Executing 'Functions.httpTrigger1'
 Message queued: {"user":"Alice","action":"signup","email":"alice@example.com"}
-Executed 'Functions.httpToQueue' (Succeeded)
+Executed 'Functions.httpTrigger1' (Succeeded)
 
 Executing 'Functions.storageQueueTrigger1'
 Reason='New queue message detected on 'messages'.'
