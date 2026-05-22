@@ -12,27 +12,27 @@ Client HTTP
     │  POST /api/httpTrigger1
     ▼
 ┌─────────────────────┐
-│    httpTrigger1       │  HTTP Trigger
-│  (Function 1)        │
+│    httpTrigger1     │  HTTP Trigger
+│  (Function 1)       │
 └─────────┬───────────┘
           │
           │  output binding
           ▼
    ┌──────────────┐
-   │ Queue Storage │  queue : "messages"
+   │ Queue Storage│  queue : "messages"
    └──────┬───────┘
           │
           │  trigger automatique
           ▼
 ┌──────────────────────────┐
-│   storageQueueTrigger1    │  Queue Trigger
-│      (Function 2)         │
+│   storageQueueTrigger1   │  Queue Trigger
+│      (Function 2)        │
 └──────────┬───────────────┘
            │
            │  output binding
            ▼
    ┌──────────────┐
-   │ Table Storage │  table : "messages"
+   │Table Storage │  table : "messages"
    └──────────────┘
 ```
 
