@@ -1,15 +1,36 @@
-import { app, HttpRequest, HttpResponseInit, InvocationContext } from "@azure/functions";
+import { app, HttpRequest, HttpResponseInit, InvocationContext, output } from "@azure/functions";
+
+const queueOutput = output.storageQueue({
+    queueName: "messages",
+    connection: "AzureWebJobsStorage",
+});
 
 export async function httpTrigger1(request: HttpRequest, context: InvocationContext): Promise<HttpResponseInit> {
-    context.log(`Http function processed request for url "${request.url}"`);
+    context.log(`Received request: ${request.method} ${request.url}`);
 
-    const name = request.query.get('name') || await request.text() || 'world';
+    let payload: unknown;
+    const contentType = request.headers.get("content-type") ?? "";
 
-    return { body: `Hello, ${name}!` };
-};
+    if (contentType.includes("application/json")) {
+        payload = await request.json();
+    } else {
+        const text = await request.text();
+        payload = text ? { message: text } : {};
+    }
 
-app.http('httpTrigger1', {
-    methods: ['GET', 'POST'],
-    authLevel: 'anonymous',
-    handler: httpTrigger1
+    context.extraOutputs.set(queueOutput, JSON.stringify(payload));
+
+    context.log(`Message queued: ${JSON.stringify(payload)}`);
+
+    return {
+        status: 202,
+        jsonBody: { status: "queued", payload },
+    };
+}
+
+app.http("httpTrigger1", {
+    methods: ["POST"],
+    authLevel: "anonymous",
+    extraOutputs: [queueOutput],
+    handler: httpTrigger1,
 });
